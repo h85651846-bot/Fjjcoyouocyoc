@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticker Viewer - DrynX Hub</title>
+    <style>
+        body {
+            background-color: #0e0e0e;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .sticker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: scale(1.05);
+            border-color: #adff2f;
+        }
+        .image-container {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #252525;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .sticker-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .asset-id {
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .copy-btn {
+            background-color: #adff2f;
+            color: black;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+        .copy-btn:active {
+            opacity: 0.7;
+        }
+        .empty-state {
+            text-align: center;
+            grid-column: 1 / -1;
+            color: #555;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Sticker Collection</h1>
+        <p>DrynX Hub Asset Viewer</p>
+    </div>
+    <div class="sticker-grid" id="grid"></div>
+    <script>
+        const stickerIDs = []; 
+        const grid = document.getElementById('grid');
+        if (stickerIDs.length === 0) {
+            grid.innerHTML = `<p class="empty-state">No stickers found yet.</p>`;
+        } else {
+            stickerIDs.forEach(id => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                const imageUrl = `https://tr.rbxcdn.com/${id}/420/420/Image/Png/noFilter`;
+                card.innerHTML = `
+                    <div class="image-container">
+                        <img src="${imageUrl}" class="sticker-img" onerror="this.src='https://via.placeholder.com/150?text=Error'">
+                    </div>
+                    <span class="asset-id">${id}</span>
+                    <button class="copy-btn" onclick="copyToClipboard('${id}')">COPY</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text);
+            alert("ID Copied: " + text);
+        }
+    </script>
+</body>
+</html>
